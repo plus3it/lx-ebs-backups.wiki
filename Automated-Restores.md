@@ -36,3 +36,35 @@ The recovery tool requires that the invoking shell-environment already be config
 
 ## Execution
 
+A typical execution of the tool will look like:
+
+~~~
+$ python3 ./Reconstitute.py -a ami-0a3bc2f18f51ef379 -k RecoveryUser \
+   -t t2.micro -s subnet-03077fdc5fe6d1ba0 -x sg-00268d40fb634d09e \
+   -e gp2 -n 'Reconstitute: i-07a3aa5ceab30829c' \
+   --alt-search-tag Name -S 'Nightly-i-07a3aa5ceab30829c-201910080545' \
+   --alt-ec2-tag 'Source Instance Id' --alt-device-tag 'From Device' \
+   -U /tmp/userData.mixed -P
+~~~
+
+And will result in run-output similar to that found in the _[[Example Recovery]]_ document
+
+To explain the above invocation:
+
+- The CentOS 7-based host the tool was run from has both Python 2.7 and 3.6 installed. Explicitly prepending the line with `python3` ensures that the value of the `${PATH}` environment-variable does not matter to this invocation of the tool.
+- The `-a` flag is used to tell the tool what AMI ID to use to create the recovery-instance from (must be valid for the region)
+- The `-k` flag is used to tell the tool what (SSH) provisioning-key to use for the recovery-instance. Note that:
+    - For Linux recovery-instances, will cause the provisioning key to be populated into the default-user's `${HOME}/.ssh/auhorized_keys` file
+    - For Windows recovery-instances, this has no effect (without significant manual-intervention at the end of the recovery process)
+- The `-t` flag (optional: default is `t3.large`) is used to tell the tool what instance-type to use to build the recovery-instance
+- The `-s` flag is used to tell the tool what subnet to deploy the recovery-instance into
+- The `-x` flag is used to tell the tool what security-group(s) to apply to the recovery instance. A single value or multiple values may be supplied by using a comma-delimited string
+- The `-e` flag (optional: default is `gp2`) is used to tell the tool what EBS volume-type to create from the selected snapshot(s)
+- The `-n` flag (optional: default is null) is used to tell the tool what `Name` tag to apply to the recovery-instance
+- The `-S` flag is used to tell the tool what string to search for to identify EBS-snapshot(s) from which to recover
+- The `-P` flag is a boolean. Its presence tells the tool to power on the recovery-instance at the end of the recovery-process
+- The `-U` flag (optional) is used to tell the tool the location of a file containing userData to inject into the recovery-instance. Alternately:
+    - If the `-u` flag is specified, the tool will attempt to clone userData from the instance from which the EBS-snapshots were created
+    - If neither the `-U` nor `-u` flags are specified, no userData will be injected into the recovery-instance
+
+    Note: the `-U` nor `-u` flags are mutually exclusive. Attempts to specify both will cause the script to abort.
