@@ -64,7 +64,7 @@ Enabling EBS backups happens in two parts: within the cloud-layer and within the
     - `Name`: This value will look like `AutoBack (<INSTANCE_ID>) <YYYY-MM-DD>` (e.g., `AutoBack (i-0ab5c117ade04c74a) 2019-10-11`)
     - `Snapshot Group`: This value will look like `<YYYYMMDDHHMM> (<INSTANCE_ID>)` (e.g., `201910111458 (i-0ab5c117ade04c74a)`)
 
-1. If snapshots are found, "congratulations: your EC2 is backing itself up
+1. If snapshots are found, "congratulations: your EC2 is backing itself up"
 1. If snapshots are not found, futher investigation is recommended:
     1. Login to the interactive-shell of the system in need of backup services
     1. Escalate privileges to root (e.g., `sudo -i`)
