@@ -46,7 +46,7 @@ Enabling EBS backups happens in two parts: within the cloud-layer and within the
 
     ~~~
 
-    In the immediately-above, the `cron` system would attempt to execute the backup each day at 04:45 system-local time. If one desires to execute at a different time or with different periodicity, one would alter the time-tokens on this line (see the `crontab` man pages). If one wished for the time to be relative to a different timezone, one could add the `TZ` variable (and a valid timezone-specification) to the list of cron-variables in this file. Of further note:
+    In the immediately-above, the `cron` system would attempt to execute the backup each day at 04:45 system-local time. If one desires to execute at a different time or with different periodicity, one would alter the time-tokens on this line (see the `crontab` man pages). If one wished for the time to be relative to a different timezone, one could add the `CRON_TZ` variable (and a valid timezone-specification, such as `US/Eastern`) to the list of cron-variables in this file. Of further note:
 
     - The value of the `<CONSISTENCY_GROUP_NAME>` must match the key-value applied to the target EBSes in the previously-set `Consistency Group` EBS key-value tag
     - The value of the `PATH` statement must include the fully-qualified directory-path where the EBSbackups tools are installed
